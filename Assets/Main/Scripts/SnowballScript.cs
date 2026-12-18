@@ -148,7 +148,11 @@ public class Game : MonoBehaviour
                 if (dist > b.size * 0.45f)
                 {
                     b.velocity = Mathf.MoveTowards(b.velocity, moveSpeed, 25f * Time.deltaTime);
-                    b.tr.position += dir.normalized * b.velocity * Time.deltaTime;
+                    Vector3 step = dir.normalized * b.velocity * Time.deltaTime;
+                    b.tr.position += step;
+
+                    float deltaAngle = (step.magnitude / (b.size * 0.5f)) * Mathf.Rad2Deg;
+                    b.tr.Rotate(0f, 0f, -deltaAngle);
 
                     if (b.size < maxSize)
                     {
@@ -187,11 +191,11 @@ public class Game : MonoBehaviour
     {
         if (uiText != null)
         {
-            uiText.text = "Комков: " + totalCompleted;
+            uiText.text = "Всего комков слеплено: " + totalCompleted;
         }
         else if (tmpText != null)
         {
-            tmpText.text = "Комков: " + totalCompleted;
+            tmpText.text = "Всего комков слеплено: " + totalCompleted;
         }
     }
 
