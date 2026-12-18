@@ -668,7 +668,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.7809968, g: 0.8059431, b: 0.86415094, a: 1}
+  m_Color: {r: 0.73518693, g: 0.801204, b: 0.87169814, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -686,9 +686,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1416543593}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.013010025, y: 0.0063266754, z: 0}
-  m_LocalScale: {x: 18.3155, y: 9.97802, z: 1}
+  m_LocalScale: {x: 18.315498, y: 9.978019, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -804,6 +804,9 @@ MonoBehaviour:
   completedStayTime: 1.5
   shrinkDuration: 0.6
   counterTextObject: {fileID: 590585047}
+  pickupSfx: {fileID: 8300000, guid: 3e9f25b14fa43104fbd4c11f6de2b2b9, type: 3}
+  whileHoldingSfx: {fileID: 8300000, guid: 53f3377840f0f7347a4131d9acffe6e3, type: 3}
+  snowballDoneSfx: {fileID: 8300000, guid: d6888f7113af9374b970e155037b2555, type: 3}
 --- !u!1 &1819981565
 GameObject:
   m_ObjectHideFlags: 0
