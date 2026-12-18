@@ -12,9 +12,16 @@ public class Game : MonoBehaviour
     public float shrinkDuration = 0.9f;
     public GameObject counterTextObject;
 
+    public AudioClip pickupSfx;
+    public AudioClip whileHoldingSfx;
+    public AudioClip snowballDoneSfx;
+
     private int totalCompleted = 0;
     private Text uiText;
     private TMPro.TMP_Text tmpText;
+
+    private float holdingSoundTimer = 0f;
+    private float holdingSoundInterval = 0.5f;
 
     private class BallData
     {
@@ -90,6 +97,9 @@ public class Game : MonoBehaviour
                 {
                     heldBall.isHeld = true;
                     heldBall.pop = 0.06f;
+                    PlaySfx(pickupSfx, 0.025f, false);
+                    holdingSoundTimer = 0f;
+                    holdingSoundInterval = Random.Range(0.5f, 2.5f);
                 }
             }
         }
@@ -101,6 +111,7 @@ public class Game : MonoBehaviour
             heldBall = null;
         }
 
+        bool anyHeldAndMoving = false;
         for (int i = balls.Count - 1; i >= 0; i--)
         {
             BallData b = balls[i];
@@ -147,6 +158,7 @@ public class Game : MonoBehaviour
 
                 if (dist > b.size * 0.45f)
                 {
+                    anyHeldAndMoving = true;
                     b.velocity = Mathf.MoveTowards(b.velocity, moveSpeed, 25f * Time.deltaTime);
                     Vector3 step = dir.normalized * b.velocity * Time.deltaTime;
                     b.tr.position += step;
@@ -167,6 +179,7 @@ public class Game : MonoBehaviour
                             heldBall = null;
                             totalCompleted++;
                             UpdateCounterUI();
+                            PlaySfx(snowballDoneSfx, 0f, false);
                             SpawnFlash(b.tr.position);
                             SpawnNewBall();
                         }
@@ -185,6 +198,48 @@ public class Game : MonoBehaviour
             b.pop = Mathf.MoveTowards(b.pop, 0f, 0.4f * Time.deltaTime);
             b.tr.localScale = Vector3.one * (b.size + b.pop);
         }
+
+        if (anyHeldAndMoving)
+        {
+            holdingSoundTimer += Time.deltaTime;
+            if (holdingSoundTimer >= holdingSoundInterval)
+            {
+                holdingSoundTimer = 0f;
+                holdingSoundInterval = Random.Range(0.5f, 2.5f);
+                PlaySfx(whileHoldingSfx, 0.06f, true);
+            }
+        }
+        else
+        {
+            holdingSoundTimer = 0f;
+            holdingSoundInterval = 0.5f;
+        }
+    }
+
+    void PlaySfx(AudioClip clip, float pitchJitter, bool randomPitch)
+    {
+        if (clip == null) return;
+
+        GameObject sfxObj = new GameObject("SFX_" + clip.name);
+        AudioSource source = sfxObj.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.playOnAwake = false;
+
+        if (randomPitch)
+        {
+            source.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+        }
+        else if (pitchJitter > 0f)
+        {
+            source.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+        }
+        else
+        {
+            source.pitch = 1f;
+        }
+
+        source.Play();
+        Destroy(sfxObj, clip.length / Mathf.Max(source.pitch, 0.1f) + 0.1f);
     }
 
     void UpdateCounterUI()
